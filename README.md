@@ -350,6 +350,8 @@ The trash bin search field uses the Stimulus controller `recording-studio-trasha
 
 The trash bin lists only `trash_root` recordings in the selected subtree. Descendants trashed by cascade stay hidden until their nearest explicit trash root is restored or purged.
 
+The Type column shows the recordable's human name from `model_name.human`. Translate it with that model's `activerecord.models` key. `Demo::PressClipping` shows Press clipping. Set `activerecord.models.demo/press_clipping` to replace that name. A class name that cannot be resolved shows the titleized last segment. `Missing::PressClipping` shows Press Clipping.
+
 ### Lifecycle responses
 
 - standard lifecycle form posts redirect back to `back_path` when supplied

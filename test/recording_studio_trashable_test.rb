@@ -126,8 +126,9 @@ class RecordingStudioTrashableTest < Minitest::Test
     assert_dummy_model_includes("page.rb", "allowed_parent_types: %w[Workspace Project Folder Page]")
   end
 
-  def test_dummy_page_remains_the_only_trashable_recordable
+  def test_dummy_page_and_press_clipping_are_trashable
     assert_dummy_model_includes("page.rb", "include RecordingStudio::Capabilities::Trashable.to")
+    assert_dummy_model_includes("demo/press_clipping.rb", "include RecordingStudio::Capabilities::Trashable.to")
 
     %w[workspace.rb project.rb folder.rb].each do |model_file|
       refute_includes dummy_model_source(model_file), "RecordingStudio::Capabilities::Trashable"

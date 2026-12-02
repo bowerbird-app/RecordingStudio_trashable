@@ -235,6 +235,23 @@ trashed_demo_page_count.times do |index|
   trashed_page_recording.recording_studio_trashable_trash!(actor: user) if trashed_page_recording.trashed_at.blank?
 end
 
+press_clipping = Demo::PressClipping.find_by(slug: "festival-review")
+press_clipping_recording = RecordingStudio::Recording.find_by(recordable: press_clipping) if press_clipping
+unless press_clipping_recording
+  press_clipping_recording = workspace_recording.record(
+    Demo::PressClipping,
+    actor: user,
+    metadata: { seed: true },
+    parent_recording: project_recording
+  ) do |clipping|
+    clipping.title = "Festival review"
+    clipping.slug = "festival-review"
+  end
+end
+if press_clipping_recording.trashed_at.blank?
+  press_clipping_recording.recording_studio_trashable_trash!(actor: user)
+end
+
 retention_setting = RecordingStudioTrashable::RetentionSetting.find_or_initialize_by(recording: project_recording)
 retention_setting.update!(purge_after_days: 14)
 
@@ -242,6 +259,7 @@ puts "Seeded: admin@admin.com / Password"
 puts "Seeded scheduled purge actor: system@example.com / Password"
 puts "Seeded homepage demo rows for 2 projects, 2 active pages, and 2 trashed pages"
 puts "Seeded #{trashed_demo_page_count + 1} trash-root pages for trash-bin pagination demos"
+puts "Seeded trashed press clipping: Festival review (type Press clipping)"
 puts "Seeded trash_root examples: trash-root-parent (root with hidden descendants), nested-trash-parent and nested-trash-child (nested explicit roots)"
 puts "Seeded retention demo pages: expired-default-retention (45 days), expired-scope-retention (21 days), fresh-retention (5 days)"
 puts "Seeded workspace trash bin: /recording_studio_trashable/recordings/#{workspace_recording.id}/trash_bin"

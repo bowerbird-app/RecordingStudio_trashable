@@ -1,5 +1,11 @@
 # Upgrading
 
+## 1.3.3
+
+Install `recording_studio_trashable` 1.3.3. No migration. No host action.
+
+The trash bin Type column shows each recordable's human name from `model_name.human`. Translate a type with the `activerecord.models` key Rails already uses for that model. `Demo::PressClipping` uses `activerecord.models.demo/press_clipping`. A class name that cannot be resolved shows the titleized last segment.
+
 ## 1.3.2
 
 Install `recording_studio_trashable` 1.3.2. No migration. No host action when Recording Studio MCP is not loaded.

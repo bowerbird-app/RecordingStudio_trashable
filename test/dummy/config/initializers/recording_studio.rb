@@ -2,7 +2,7 @@
 
 RecordingStudio.configure do |config|
   config.app_name = "Trashable Demo" if config.respond_to?(:app_name=)
-  config.recordable_types = %w[Workspace Project Folder Page]
+  config.recordable_types = %w[Workspace Project Folder Page Demo::PressClipping]
   config.recordable_types += %w[RecordingStudio::Access] if defined?(RecordingStudioAccessible)
   if defined?(RecordingStudioApi)
     # RecordingStudioApi::AdminApi lists AdminRoot as an allowed parent.
