@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-02
+
+### Changed
+
+- The trash bin Type column shows the recordable's human name from `model_name.human`. A namespaced class such as `Demo::PressClipping` shows Press clipping. Hosts translate the name with `activerecord.models` keys. A class name that cannot be resolved shows the titleized last segment, so `Missing::PressClipping` shows Press Clipping.
+
+### Upgrade Notes
+
+- Bump to `1.3.3`. No migration. No host action. Hosts can translate type names via `activerecord.models`.
+
 ## [1.3.2] - 2026-11-23
 
 ### Added
