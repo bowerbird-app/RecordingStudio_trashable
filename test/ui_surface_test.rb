@@ -11,10 +11,12 @@ class UiSurfaceTest < Minitest::Test
     assert_includes home_view, "content_for :title, trashable_t(\"home.title\")"
     assert_includes home_view, "flat_pack_page_nav("
     assert_includes home_view, "back_href: recording_studio_trashable_back_path"
-    assert_includes home_view, "anchor_href: recording_studio_trashable_host_root_path"
+    refute_includes home_view, "anchor_href"
+    refute_includes home_view, "anchor_tooltip"
+    refute_includes home_view, "recording_studio_trashable_host_root_path"
     refute_includes home_view, "recording_studio_page_nav("
     assert_includes home_view, 'trashable_t("home.title"'
-    assert_includes home_view, 'trashable_t("home.close"'
+    refute_includes home_view, 'trashable_t("home.close"'
     assert_includes home_view, 'trashable_t("home.capabilities.title"'
     assert_includes home_view, 'trashable_t("home.capabilities.owns_title"'
     assert_includes home_view, 'trashable_t("home.capabilities.owns_subtitle"'
@@ -44,7 +46,9 @@ class UiSurfaceTest < Minitest::Test
     refute_includes trash_bin_view, "FlatPack::PageTitle::Component"
     assert_includes trash_bin_view, "flat_pack_page_nav("
     assert_includes trash_bin_view, "back_href: recording_studio_trashable_back_path"
-    assert_includes trash_bin_view, "anchor_href: recording_studio_trashable_back_path"
+    refute_includes trash_bin_view, "anchor_href"
+    refute_includes trash_bin_view, "anchor_tooltip"
+    refute_includes trash_bin_view, 'trashable_t("trash.close"'
     refute_includes trash_bin_view, "recording_studio_page_nav("
     refute_includes trash_bin_view, "FlatPack::PageNav::Component"
     assert_includes trash_bin_view, "recording_studio_trashable_back_path"
@@ -130,7 +134,9 @@ class UiSurfaceTest < Minitest::Test
     refute_includes retention_view, "FlatPack::PageTitle::Component"
     assert_includes retention_view, "flat_pack_page_nav("
     assert_includes retention_view, "back_href: recording_studio_trashable_back_path"
-    assert_includes retention_view, "anchor_href: recording_studio_trashable_back_path"
+    refute_includes retention_view, "anchor_href"
+    refute_includes retention_view, "anchor_tooltip"
+    refute_includes retention_view, 'trashable_t("retention.close"'
     refute_includes retention_view, "recording_studio_page_nav("
     refute_includes retention_view, "FlatPack::PageNav::Component"
     assert_includes retention_view, "FlatPack::Select::Component"

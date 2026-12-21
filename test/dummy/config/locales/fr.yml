@@ -43,7 +43,6 @@ fr:
     trashable:
       home:
         title: "Aperçu"
-        close: "Fermer"
         capabilities:
           title: "Capacités"
           owns_title: "Ce que cet addon gère"
@@ -59,7 +58,6 @@ fr:
           default_subtitle: "Les contrôles Accessible intégrés peuvent être conservés, désactivés ou remplacés."
       trash:
         title: "Corbeille"
-        close: "Fermer"
         settings: "Réglages"
         search_placeholder: "Rechercher dans la corbeille"
         empty: "Rien dans la corbeille."
@@ -99,7 +97,6 @@ fr:
         subtitle: "Nombre de jours à conserver les éléments mis à la corbeille."
         label: "Durée de conservation"
         save: "Enregistrer"
-        close: "Fermer"
         keep_until_purged: "Conserver jusqu’à suppression manuelle"
         days:
           one: "%{count} jour"
