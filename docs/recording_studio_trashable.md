@@ -14,7 +14,7 @@ Register host hooks on `RecordingStudio.configuration.hooks`. Core runs that reg
 
 ## Mounted UI
 
-Mounted screens use Recording Studio core's default layout. `RecordingStudioTrashable::ApplicationController` calls `recording_studio_layout { RecordingStudioTrashable.configuration.layout }`. `config.layout` is `nil` by default, so the host's `RecordingStudio.configuration.layout` wins, then `"recording_studio/default_layout"`. Assign a String, `false`, or a `controller:` callable. The shell owns back/close, page actions, flash alerts, and the page title. Views set `content_for :title` (and `:subtitle` when the page has one), call `flat_pack_page_nav` for back and close, and `register_page_nav` for a page action. Do not draw a second `<h1>` in the view body.
+Mounted screens use Recording Studio core's default layout. `RecordingStudioTrashable::ApplicationController` calls `recording_studio_layout { RecordingStudioTrashable.configuration.layout }`. `config.layout` is `nil` by default, so the host's `RecordingStudio.configuration.layout` wins, then `"recording_studio/default_layout"`. Assign a String, `false`, or a `controller:` callable. The shell owns back/close, page actions, flash alerts, and the page title. Views set `content_for :title` (and `:subtitle` when the page has one), call `flat_pack_page_nav` for back, and `register_page_nav` for a page action. Do not draw a second `<h1>` in the view body.
 
 The trash bin search controller is pinned with `preload: false`. Host pages do not modulepreload it. A host that eager-loads `controllers/` still registers the controller. A lazy-load host fetches the file on first use.
 

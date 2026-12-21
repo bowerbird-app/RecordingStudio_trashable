@@ -12,7 +12,6 @@ require "securerandom"
 class TranslationTest < Minitest::Test
   GEM_KEYS = {
     "recording_studio.trashable.trash.title" => "Trash",
-    "recording_studio.trashable.trash.close" => "Close",
     "recording_studio.trashable.trash.settings" => "Settings",
     "recording_studio.trashable.flashes.settings_updated" => "Trash settings updated.",
     "recording_studio.trashable.errors.purge_after_days_invalid" => "must be a positive whole number",
@@ -182,14 +181,14 @@ class TranslationTest < Minitest::Test
 
       assert_equal "DE Corbeille", RecordingStudio.t(:"recording_studio.trashable.trash.title")
       assert_equal(
-        ["DE Corbeille", "Close"],
+        ["DE Corbeille", "Settings"],
         RecordingStudio.t(%w[
                             recording_studio.trashable.trash.title
-                            recording_studio.trashable.trash.close
+                            recording_studio.trashable.trash.settings
                           ])
       )
       assert_equal "DE Corbeille", RecordingStudio.t(:title, scope: "recording_studio.trashable.trash")
-      assert_equal "Close", RecordingStudio.t(:close, scope: "recording_studio.trashable.trash")
+      assert_equal "Settings", RecordingStudio.t(:settings, scope: "recording_studio.trashable.trash")
 
       html = RecordingStudio.t("recording_studio.trashable.trash.html_key_html")
       assert_equal "<i>g</i>", html

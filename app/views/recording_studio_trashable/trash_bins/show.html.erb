@@ -2,9 +2,7 @@
 <% flat_pack_page_nav(
   round: true,
   style: :default,
-  back_href: recording_studio_trashable_back_path,
-  anchor_href: recording_studio_trashable_back_path,
-  anchor_tooltip: trashable_t("trash.close")
+  back_href: recording_studio_trashable_back_path
 ) %>
 <% if recording_studio_trashable_retention_settings_enabled? &&
       recording_studio_trashable_page_authorized?(:settings, recording: @scope_recording) %>

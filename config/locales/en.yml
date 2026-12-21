@@ -3,7 +3,6 @@ en:
     trashable:
       home:
         title: "Overview"
-        close: "Close"
         capabilities:
           title: "Capabilities"
           owns_title: "What this addon owns"
@@ -19,7 +18,6 @@ en:
           default_subtitle: "Built-in Accessible checks can be kept, turned off, or replaced."
       trash:
         title: "Trash"
-        close: "Close"
         settings: "Settings"
         search_placeholder: "Search trash"
         empty: "Nothing in the trash."
@@ -59,7 +57,6 @@ en:
         subtitle: "Number of days to keep trashed items."
         label: "Retention period"
         save: "Save"
-        close: "Close"
         keep_until_purged: "Keep until manually purged"
         days:
           one: "%{count} day"

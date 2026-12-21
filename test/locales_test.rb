@@ -62,7 +62,6 @@ class LocalesTest < Minitest::Test
   def test_english_default_copy_is_unchanged
     I18n.with_locale(:en) do
       assert_equal "Overview", Copy.t("home.title")
-      assert_equal "Close", Copy.t("home.close")
       assert_equal "Capabilities", Copy.t("home.capabilities.title")
       assert_equal "What this addon owns", Copy.t("home.capabilities.owns_title")
       assert_equal(
@@ -87,7 +86,6 @@ class LocalesTest < Minitest::Test
         Copy.t("home.authorization.default_subtitle")
       )
       assert_equal "Trash", Copy.t("trash.title")
-      assert_equal "Close", Copy.t("trash.close")
       assert_equal "Settings", Copy.t("trash.settings")
       assert_equal "Search trash", Copy.t("trash.search_placeholder")
       assert_equal "Nothing in the trash.", Copy.t("trash.empty")
@@ -132,7 +130,6 @@ class LocalesTest < Minitest::Test
     I18n.with_locale(:en) do
       %w[
         home.title
-        home.close
         home.capabilities.title
         home.capabilities.owns_title
         home.authorization.title

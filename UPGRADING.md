@@ -1,5 +1,11 @@
 # Upgrading
 
+## 1.3.4
+
+Install `recording_studio_trashable` 1.3.4. No migration.
+
+Mounted overview, trash bin, and retention screens no longer pass hard-coded `anchor_href` / `anchor_tooltip` close links. Back stays on those screens. A host that overrode a Trashable view and still wants a close button can pass `anchor_href` from that override.
+
 ## 1.3.3
 
 Install `recording_studio_trashable` 1.3.3. No migration. No host action.

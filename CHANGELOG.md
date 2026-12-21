@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-21
+
+### Changed
+
+- Mounted overview, trash bin, and retention screens no longer pass hard-coded `anchor_href` / `anchor_tooltip` close links to `flat_pack_page_nav`. The default layout still shows back. Hosts that want a close button can pass `anchor_href` from an override.
+
+### Upgrade Notes
+
+- Bump to `1.3.4`. No migration. Mounted Trashable screens no longer render a hard-coded close button. Hosts that overrode those views and still want a close link can pass `anchor_href` themselves.
+
 ## [1.3.3] - 2026-12-02
 
 ### Changed
