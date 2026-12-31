@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-31
+
+### Changed
+
+- Development Gemfiles pin Recording Studio gems and FlatPack to the current latest tags. Runtime gemspec floors are unchanged: `recording_studio >= 7.0`, `< 8.0`, `flat_pack >= 0.1.315`, and `recording_studio_metrics >= 0.3.0`, `< 1.0`. These pins are development and test dependencies. Host runtime ranges do not change.
+- Root Gemfile: `flat_pack` `~> 0.5` at `v0.5.42`, `recording_studio` `~> 7.8` at `v7.17.0`, `recording_studio_metrics` `~> 0.10` at `v0.12.0`, `recording_studio_accessible` `~> 0.58` at `v0.71.0`, `recording_studio_admin` `~> 2.20` at `v2.34.1`, `recording_studio_api` `~> 1.21` at `v1.33.0`, `recording_studio_attachable` `~> 0.34` at `v0.49.2`, `recording_studio_cache` `~> 0.8` at `v0.11.0`, `recording_studio_icons` `~> 0.5` at `v0.6.0`, `recording_studio_logs` `~> 0.9` at `v0.9.0` (already current), `recording_studio_mcp` `~> 0.58` at `v0.58.0`, `recording_studio_moveable` `~> 6.1` at `v6.1.1`, `recording_studio_oauth` `~> 0.30` at `v0.30.0`, `recording_studio_orderable` `~> 0.12` at `v0.12.4` (new git pin; Admin 2.34.1 requires it and it is not on RubyGems), and `recording_studio_site_settings` `~> 0.7` at `v0.7.1`.
+- Dummy Gemfile: `recording_studio` `v7.17.0`, `recording_studio_metrics` `v0.12.0`, `flat_pack` `~> 0.5` at `v0.5.42`, `recording_studio_internationalization` `~> 0.4` at `v0.4.0`, `recording_studio_api` `v1.33.0`, `recording_studio_accessible` `v0.71.0`, `recording_studio_admin` `v2.34.1`, `recording_studio_orderable` `v0.12.4`, `recording_studio_logs` `~> 0.9` at `v0.9.0`, `recording_studio_moveable` `v6.1.1`, and `recording_studio_icons` `v0.6.0`.
+- `view_component` stays `4.19.0`.
+
+### Upgrade Notes
+
+- Bump to `1.4.0`. No Trashable migration. Gemspec floors stay `recording_studio >= 7.0`, `< 8.0`, `flat_pack >= 0.1.315`, and `recording_studio_metrics >= 0.3.0`, `< 1.0`.
+- Hosts that load Recording Studio MCP should pin `recording_studio_mcp` `~> 0.58` at tag `v0.58.0`. This gem still does not depend on MCP.
+- Development and CI now install Recording Studio `v7.17.0` and FlatPack `v0.5.42`. Hosts that stay on earlier 7.x / 0.1.x releases still resolve against the gemspec floors.
+- Dummy API initializer drops `api_management_authorization_required` (removed in Recording Studio API 1.26) and sets `root_type` to `Workspace`.
+
+### Security
+
+- Security: lockfile-only dependency updates (nokogiri 1.20.0, puma 8.2.1, rack 3.2.9, simplecov 1.3.3, action_text-trix 2.1.21, bootsnap 1.27.1, crass 1.0.10, kamal 2.13.0, rdoc 8.2.0, websocket-driver 0.9.2, net-ssh 7.3.11, bcrypt 3.1.22, devise 5.0.4, image_processing 2.3.4, msgpack 1.8.8, brakeman 8.1.1). Dummy `image_processing` pin loosened from `~> 1.2` to `~> 2.0` so the patched 2.x line can resolve. `.ruby-version` is `3.3.14`.
+
 ## [1.3.4] - 2026-12-21
 
 ### Changed
@@ -657,7 +677,11 @@ RecordingStudioMetrics::Api.register!(api: :operations)
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.4...v1.4.0
+[1.3.4]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.3...v1.3.4
+[1.3.3]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.2...v1.3.3
+[1.3.2]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.2.3...v1.3.0
 [1.2.3]: https://github.com/bowerbird-app/RecordingStudio_trashable/compare/v1.2.2...v1.2.3

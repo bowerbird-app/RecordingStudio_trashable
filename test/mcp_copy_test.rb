@@ -19,6 +19,8 @@ class McpCopyTest < Minitest::Test
       add_filter "/db/"
     end
     $LOAD_PATH.unshift File.expand_path("lib", ENV.fetch("TRASHABLE_ROOT"))
+    require "active_support"
+    require "active_support/core_ext/enumerable"
     require "recording_studio_trashable"
 
     puts "defined=#{defined?(::RecordingStudioMcp) ? 'yes' : 'no'}"
@@ -244,8 +246,8 @@ class McpCopyTest < Minitest::Test
 
     refute_match(/add_dependency ["']recording_studio_mcp["']/, gemspec)
     assert_includes gemspec, "recording_studio_mcp cannot be a runtime dependency"
-    assert_includes gemfile, 'gem "recording_studio_mcp", ">= 0.45", "< 0.46"'
-    assert_includes gemfile, 'tag: "v0.45.2"'
+    assert_includes gemfile, 'gem "recording_studio_mcp", "~> 0.58"'
+    assert_includes gemfile, 'tag: "v0.58.0"'
     refute_includes query, "recording_studio_mcp"
     refute_includes query, "mcp_copy"
     assert_includes api, "McpCopy.register!"

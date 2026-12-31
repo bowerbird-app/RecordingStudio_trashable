@@ -1,5 +1,15 @@
 # Upgrading
 
+## 1.4.0
+
+Install `recording_studio_trashable` 1.4.0. No Trashable migration. Gemspec floors stay `recording_studio >= 7.0`, `< 8.0`, `flat_pack >= 0.1.315`, and `recording_studio_metrics >= 0.3.0`, `< 1.0`.
+
+Development Gemfiles pin Recording Studio `v7.17.0` (`~> 7.8`), FlatPack `v0.5.42` (`~> 0.5`), and Metrics `v0.12.0` (`~> 0.10`). The dummy also pins Accessible `v0.71.0`, API `v1.33.0`, Admin `v2.34.1`, Orderable `v0.12.4`, Logs `v0.9.0`, Moveable `v6.1.1`, Icons `v0.6.0`, and Internationalization `v0.4.0`. Admin 2.34.1 requires Orderable, which is not on RubyGems, so the development Gemfiles pin it from GitHub.
+
+Hosts that load Recording Studio MCP should pin `recording_studio_mcp` `~> 0.58` at tag `v0.58.0`. This gem still does not require MCP.
+
+A host that mounts Recording Studio API 1.26 or newer must set `config.root_type` and drop `api_management_authorization_required`. The dummy uses `Workspace`.
+
 ## 1.3.4
 
 Install `recording_studio_trashable` 1.3.4. No migration.
