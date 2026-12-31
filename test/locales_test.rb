@@ -194,8 +194,8 @@ class LocalesTest < Minitest::Test
 
     assert_includes dummy_gemfile, "recording_studio_internationalization"
     assert_includes dummy_gemfile, "RecordingStudio_Internationalization"
-    assert_includes dummy_gemfile, 'tag: "v0.2.0"'
-    assert_includes dummy_gemfile, 'tag: "v0.3.1"'
+    assert_includes dummy_gemfile, 'tag: "v0.5.42"'
+    assert_includes dummy_gemfile, 'tag: "v0.4.0"'
   end
 
   def test_config_copy_overrides_still_win_over_locale_defaults
